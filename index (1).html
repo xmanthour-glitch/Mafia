@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b0716">
+<title>المافيا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --accent: #ff4d6d; --accent2: #c9184a; --gold: #ffd166; --mint: #06d6a0;
+    --text: #f5f0ff; --muted: #b3a8cf;
+    --glass: rgba(255,255,255,0.09);
+    --glass-strong: rgba(20,12,40,0.55);
+    --border: rgba(255,255,255,0.16);
+    --shadow: 0 12px 40px rgba(0,0,0,0.45);
+    --bg1: #1d1038; --bg2: #07050f;
+    --orb1: #7b2cbf; --orb2: #ff4d6d; --orb3: #3a0ca3;
+  }
+  body.day {
+    --text: #2b1a12; --muted: #7a5a48;
+    --glass: rgba(255,255,255,0.55);
+    --glass-strong: rgba(255,255,255,0.78);
+    --border: rgba(255,255,255,0.85);
+    --shadow: 0 12px 40px rgba(180,110,40,0.25);
+    --bg1: #ffe3b3; --bg2: #fff6e6;
+    --orb1: #ffb703; --orb2: #fb8500; --orb3: #ff5d8f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: 'Cairo', Tahoma, 'Segoe UI', Arial, sans-serif;
+    color: var(--text); overflow-x: hidden; min-height: 100vh; transition: color .8s ease;
+  }
+  .bg { position: fixed; inset: 0; z-index: -2; background: linear-gradient(170deg, var(--bg1), var(--bg2)); transition: background 1.2s ease; }
+  .orb { position: fixed; border-radius: 50%; filter: blur(70px); opacity: .55; z-index: -1; animation: drift 18s ease-in-out infinite alternate; transition: background 1.2s ease; }
+  .o1 { width: 340px; height: 340px; background: var(--orb1); top: -90px; right: -80px; }
+  .o2 { width: 280px; height: 280px; background: var(--orb2); bottom: -80px; left: -60px; animation-delay: -6s; }
+  .o3 { width: 220px; height: 220px; background: var(--orb3); top: 40%; left: 30%; animation-delay: -12s; }
+  @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(40px,30px) scale(1.15); } }
+
+  #app { width: 100%; max-width: 480px; margin: 0 auto; padding: max(22px, env(safe-area-inset-top)) 16px 40px; }
+  body.shake #app { animation: shake .5s; }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); } 20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(5px); }
+  }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @keyframes sheen { to { background-position: 200% center; } }
+  @keyframes sheen2 { from { background-position: 150% 0; } to { background-position: -150% 0; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(20px) scale(.98); filter: blur(4px); } to { opacity: 1; transform: none; filter: blur(0); } }
+  @keyframes pop { 0% { transform: scale(.6); opacity: 0; } 70% { transform: scale(1.08); } 100% { transform: scale(1); opacity: 1; } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .hero { text-align: center; margin: 10px 0 22px; animation: rise .8s both; }
+  .logo { font-size: 3.4rem; animation: float 3s ease-in-out infinite; display: inline-block; }
+  h1 {
+    font-size: 2.3rem; font-weight: 800; margin-top: 4px;
+    background: linear-gradient(90deg, var(--accent), var(--gold), var(--accent));
+    background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: sheen 4s linear infinite;
+  }
+  h2 { font-size: 1.2rem; font-weight: 800; margin-bottom: 10px; }
+  p { line-height: 1.8; margin-bottom: 8px; }
+  .muted { color: var(--muted); font-size: .95rem; }
+  .muted-line { color: var(--muted); font-size: .88rem; }
+  .center { text-align: center; }
+  .row-between { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; gap: 10px; }
+  .line { height: 1px; margin: 14px 0; background: linear-gradient(90deg, transparent, var(--border), transparent); }
+
+  .glass {
+    position: relative; overflow: hidden;
+    background: var(--glass);
+    backdrop-filter: blur(20px) saturate(170%); -webkit-backdrop-filter: blur(20px) saturate(170%);
+    border: 1px solid var(--border); border-radius: 26px; box-shadow: var(--shadow);
+    padding: 20px; margin-bottom: 16px; animation: rise .6s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .glass::before {
+    content: ''; position: absolute; top: 0; left: 14%; right: 14%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: .9; pointer-events: none;
+  }
+  .glass::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.07) 50%, transparent 65%);
+    background-size: 250% 100%; animation: sheen2 7s linear infinite;
+  }
+  .glass > * { position: relative; z-index: 1; }
+  .glass.clickable { cursor: pointer; transition: transform .2s, box-shadow .3s; }
+  .glass.clickable:hover { transform: translateY(-3px); box-shadow: 0 18px 50px rgba(255,77,109,.25); }
+  .glass.clickable:active { transform: scale(.98); }
+
+  .btn {
+    display: block; width: 100%; padding: 15px; margin: 8px 0;
+    border: 0; border-radius: 18px; cursor: pointer;
+    font: 800 1.06rem 'Cairo', sans-serif; color: #fff;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    box-shadow: 0 10px 26px rgba(255,77,109,.35);
+    transition: transform .15s ease, box-shadow .25s ease, opacity .2s;
+    position: relative; overflow: hidden;
+  }
+  .btn::after {
+    content: ''; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,.35), transparent); transform: skewX(-20deg);
+  }
+  .btn:hover::after { animation: swipe .8s; }
+  @keyframes swipe { to { left: 130%; } }
+  .btn:active { transform: scale(.96); }
+  .btn.alt { background: var(--glass-strong); color: var(--text); border: 1px solid var(--border); box-shadow: none; }
+  .btn.ghost { background: transparent; box-shadow: none; color: var(--muted); border: 1px dashed var(--border); }
+  .btn.small { width: auto; padding: 9px 14px; margin: 0; font-size: .95rem; }
+  .btn:disabled { opacity: .4; pointer-events: none; }
+  .vote-btn { background: var(--glass-strong); color: var(--text); border: 1px solid var(--border); box-shadow: none; }
+  .vote-btn:hover { border-color: var(--accent); }
+
+  .stepper { display: flex; align-items: center; gap: 12px; }
+  .stepper button {
+    width: 42px; height: 42px; border-radius: 14px; border: 1px solid var(--border);
+    background: var(--glass-strong); color: var(--text); font-size: 1.4rem; cursor: pointer; transition: transform .15s;
+  }
+  .stepper button:active { transform: scale(.9); }
+  .stepper b { min-width: 34px; text-align: center; font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip {
+    padding: 10px 16px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--glass-strong); color: var(--muted); cursor: pointer; font-weight: 600;
+    transition: all .3s cubic-bezier(.2,.8,.2,1); user-select: none;
+  }
+  .chip.on { color: #fff; border-color: transparent; background: linear-gradient(135deg, var(--mint), #0a9f7a); box-shadow: 0 6px 18px rgba(6,214,160,.35); transform: translateY(-2px); }
+
+  input[type=text], textarea {
+    width: 100%; padding: 13px 16px; margin: 6px 0; border-radius: 16px;
+    border: 1px solid var(--border); background: var(--glass-strong); color: var(--text);
+    font: 600 1rem 'Cairo', sans-serif; outline: none; transition: border-color .2s, box-shadow .2s;
+  }
+  input[type=text]:focus, textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(255,209,102,.18); }
+  textarea.code { font: 12px monospace; direction: ltr; text-align: left; min-height: 90px; resize: vertical; word-break: break-all; }
+
+  .flip-wrap { perspective: 1200px; width: 100%; height: 320px; margin: 10px 0 4px; }
+  .flip { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.4,.2,.2,1); }
+  .flip.open { transform: rotateY(180deg); }
+  .face {
+    position: absolute; inset: 0; border-radius: 26px; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px;
+    border: 1px solid var(--border); box-shadow: var(--shadow); overflow: hidden;
+  }
+  .front { background: linear-gradient(145deg, #3b1d6e, #140a2e); color: #fff; }
+  .front p { color: #cdbfff; }
+  .front .qmark { font-size: 5rem; font-weight: 800; animation: glow 2.4s ease-in-out infinite; }
+  @keyframes glow { 0%,100% { text-shadow: 0 0 10px rgba(255,209,102,.3); } 50% { text-shadow: 0 0 30px rgba(255,209,102,.9); } }
+  .back { transform: rotateY(180deg); background: var(--glass-strong); }
+  .role-icon { font-size: 4.4rem; animation: pop .7s .5s both; }
+  .role-name { font-size: 2rem; font-weight: 800; margin: 6px 0 10px; }
+  .hidden-note { margin-top: 12px; padding: 12px; border-radius: 16px; font-size: .95rem; background: rgba(255,77,109,.14); border: 1px dashed var(--accent); }
+  .pname { font-size: 2.1rem; font-weight: 800; color: var(--gold); margin: 6px 0 14px; }
+
+  .chat { max-height: 260px; overflow-y: auto; padding: 4px; margin-bottom: 12px; }
+  .bubble { padding: 10px 14px; border-radius: 18px; margin-bottom: 8px; max-width: 88%; background: var(--glass-strong); border: 1px solid var(--border); animation: rise .35s both; }
+  .bubble b { display: block; font-size: .85rem; margin-bottom: 2px; }
+  .sys { font-size: .88rem; color: var(--gold); padding: 7px 12px; border-radius: 12px; background: rgba(255,209,102,.12); margin-bottom: 8px; animation: rise .3s both; }
+  .chat-form { display: flex; gap: 8px; align-items: center; }
+  .chat-form input { margin: 0; }
+  .chat-form .btn { width: auto; margin: 0; padding: 12px 16px; }
+
+  .pill { display: inline-block; padding: 7px 14px; margin: 4px; border-radius: 999px; background: var(--glass-strong); border: 1px solid var(--border); font-weight: 600; animation: pop .4s both; }
+  .dead { text-decoration: line-through; opacity: .45; }
+  .badge { padding: 5px 12px; border-radius: 999px; font-size: .85rem; font-weight: 700; background: var(--glass-strong); border: 1px solid var(--border); white-space: nowrap; }
+  .tag { display: inline-block; font-size: .8rem; padding: 4px 10px; border-radius: 999px; background: var(--glass-strong); border: 1px solid var(--border); }
+  .pcard { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-radius: 18px; background: var(--glass-strong); border: 1px solid var(--border); margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-inline-end: 8px; }
+  .dot.on { background: var(--mint); box-shadow: 0 0 10px var(--mint); }
+  .dot.off { background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+  .death-card { border-color: var(--accent) !important; box-shadow: 0 0 30px rgba(255,77,109,.35); }
+  .detect-result { font-size: 2.2rem; font-weight: 800; margin: 12px 0; animation: pop .6s both; }
+  .win-text { font-size: 1.9rem; font-weight: 800; text-align: center; padding: 16px 0; animation: pop .8s both; }
+
+  select { padding: 12px; border-radius: 16px; border: 1px solid var(--border); background: var(--glass-strong); color: var(--text); font: 600 .95rem 'Cairo', sans-serif; outline: none; }
+
+  .curtain {
+    position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    background: rgba(5,3,12,.85); backdrop-filter: blur(12px); animation: curtain 1.8s ease both; pointer-events: none;
+  }
+  .curtain.day { background: rgba(255,240,215,.92); color: #2b1a12; }
+  .cicon { font-size: 5rem; animation: pop .6s both; }
+  .ctext { font-size: 1.7rem; font-weight: 800; animation: rise .6s .2s both; }
+  @keyframes curtain { 0% { opacity: 0; } 15% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
+
+  .confetti { position: fixed; top: -20px; z-index: 99; width: 10px; height: 14px; border-radius: 3px; animation: fall linear forwards; pointer-events: none; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+
+  .modal { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(5,3,12,.7); backdrop-filter: blur(8px); animation: fadeIn .3s both; }
+  .modal .glass { width: 100%; max-width: 420px; }
+
+  #mute {
+    position: fixed; top: 12px; left: 12px; z-index: 50; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--border); background: var(--glass-strong); font-size: 1.1rem; cursor: pointer; backdrop-filter: blur(10px);
+  }
+</style>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+</head>
+<body class="night">
+<div class="bg"></div>
+<span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
+<button id="mute" title="الصوت" onclick="toggleMute()">🔊</button>
+<main id="app"></main>
+
+<script>
+// ============================================================
+//  الكروت
+// ============================================================
+const ROLES = {
+  mafia:     { name: 'مافيا',   team: 'mafia',   icon: '🔪', color: '#ff4d6d', desc: 'كل ليلة تختارون ضحية مع فريق المافيا بالهمس.' },
+  godfather: { name: 'العرّاب', team: 'mafia',   icon: '🎩', color: '#ff758f', desc: 'من فريق المافيا. المحقق يشوفه مواطن، وما يقتل بنفسه.' },
+  doctor:    { name: 'الطبيب',  team: 'citizen', icon: '💉', color: '#06d6a0', desc: 'كل ليلة يحمي لاعب من القتل. ما يقدر يحمي نفس الشخص ليلتين متتاليتين.' },
+  detective: { name: 'المحقق',  team: 'citizen', icon: '🔍', color: '#4cc9f0', desc: 'كل ليلة يحقق مع لاعب ويعرف إذا كان مافيا أو لا.' },
+  sniper:    { name: 'القناص',  team: 'citizen', icon: '🎯', color: '#ffd166', desc: 'يقدر يطلق مرة وحدة طول اللعبة. إذا أصاب مواطن، يموت هو.' },
+  silent:    { name: 'الصامت',  team: 'citizen', icon: '🤐', color: '#adb5bd', desc: 'ما يقدر يصوّت بالنهار.' },
+  citizen:   { name: 'مواطن',   team: 'citizen', icon: '🙂', color: '#90e0ef', desc: 'ما عنده قدرة خاصة، بس يصوّت ويكتشف المافيا.' }
+};
+const SPECIAL_KEYS = ['godfather', 'doctor', 'detective', 'sniper', 'silent'];
+const SPECIAL_LABEL = { godfather: '🎩 العرّاب', doctor: '💉 الطبيب', detective: '🔍 المحقق', sniper: '🎯 القناص', silent: '🤐 الصامت' };
+
+// ============================================================
+//  عام
+// ============================================================
+const cfg = {
+  count: 6, mafia: 2,
+  roles: { godfather: false, doctor: true, detective: true, sniper: false, silent: false },
+  names: []
+};
+let A = null;          // حالة الجهاز الإداري
+let P = null;          // حالة جهاز اللاعب
+let MUTED = false;
+
+const $ = id => document.getElementById(id);
+const app = () => $('app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const isMafiaRole = r => ROLES[r].team === 'mafia';
+const nameColor = name => { let h = 0; for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) % 360; return `hsl(${h} 85% 70%)`; };
+function setTheme(t) { document.body.className = t; }
+function vibe(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } }
+function toggleMute() { MUTED = !MUTED; $('mute').textContent = MUTED ? '🔇' : '🔊'; play('click'); }
+
+// ============================================================
+//  الصوت (مُولَّد بالكود، بدون ملفات)
+// ============================================================
+let AC = null;
+function ctx() {
+  if (!AC) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; AC = new C(); }
+  if (AC.state === 'suspended') AC.resume().catch(() => {});
+  return AC;
+}
+function tone(f, d, type, v, t0, slideTo) {
+  const c = ctx(); if (!c) return;
+  const now = c.currentTime + (t0 || 0);
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, now);
+  if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, now + d);
+  g.gain.setValueAtTime(0.0001, now);
+  g.gain.exponentialRampToValueAtTime(v, now + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, now + d);
+  o.connect(g); g.connect(c.destination);
+  o.start(now); o.stop(now + d + 0.05);
+}
+function swish(d, v, t0) {
+  const c = ctx(); if (!c) return;
+  const now = c.currentTime + (t0 || 0);
+  const len = Math.floor(c.sampleRate * d);
+  const buf = c.createBuffer(1, len, c.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+  const src = c.createBufferSource(); src.buffer = buf;
+  const f = c.createBiquadFilter(); f.type = 'bandpass';
+  f.frequency.setValueAtTime(600, now); f.frequency.exponentialRampToValueAtTime(3000, now + d);
+  const g = c.createGain(); g.gain.value = v;
+  src.connect(f); f.connect(g); g.connect(c.destination);
+  src.start(now);
+}
+const SFX = {
+  click:  () => tone(880, .05, 'triangle', .08),
+  flip:   () => swish(.35, .25),
+  chime:  () => [523, 659, 784].forEach((f, i) => tone(f, .4, 'sine', .12, i * .09)),
+  night:  () => { tone(110, 2.2, 'sine', .14); tone(165, 2.2, 'sine', .08); tone(82, 2.6, 'triangle', .1); },
+  day:    () => [392, 523, 659, 784].forEach((f, i) => tone(f, .35, 'triangle', .12, i * .1)),
+  death:  () => tone(330, .7, 'sawtooth', .08, 0, 70),
+  tick:   () => tone(1200, .04, 'square', .04),
+  chat:   () => tone(740, .08, 'sine', .08),
+  alert:  () => { tone(600, .15, 'square', .06); tone(600, .15, 'square', .06, .2); },
+  result: () => [660, 880].forEach((f, i) => tone(f, .25, 'sine', .12, i * .12)),
+  win:    () => [523, 659, 784, 1047].forEach((f, i) => tone(f, .5, 'triangle', .14, i * .12)),
+  lose:   () => [392, 330, 262, 196].forEach((f, i) => tone(f, .6, 'sawtooth', .07, i * .18))
+};
+function play(n) { if (MUTED || !SFX[n]) return; try { SFX[n](); } catch (e) {} }
+
+// ============================================================
+//  تأثيرات بصرية
+// ============================================================
+function curtain(icon, text, theme, cb) {
+  const d = document.createElement('div');
+  d.className = 'curtain' + (theme === 'day' ? ' day' : '');
+  d.innerHTML = `<div class="cicon">${icon}</div><div class="ctext">${esc(text)}</div>`;
+  document.body.appendChild(d);
+  setTimeout(() => { if (cb) cb(); }, 800);
+  setTimeout(() => d.remove(), 1900);
+}
+function confetti() {
+  const colors = ['#ff4d6d', '#ffd166', '#06d6a0', '#4cc9f0', '#c77dff'];
+  for (let i = 0; i < 90; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.background = colors[i % colors.length];
+    c.style.animationDuration = (2.2 + Math.random() * 2.2) + 's';
+    c.style.animationDelay = (Math.random() * 0.6) + 's';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 5200);
+  }
+}
+function shake() {
+  document.body.classList.remove('shake'); void document.body.offsetWidth;
+  document.body.classList.add('shake'); vibe([60, 40, 60]);
+}
+
+// ============================================================
+//  ترميز كود الربط (نص فقط، بدون إنترنت)
+// ============================================================
+const PREFIX = 'MF1.';
+function enc(o) {
+  const bytes = new TextEncoder().encode(JSON.stringify(o));
+  let s = ''; for (const b of bytes) s += String.fromCharCode(b);
+  return PREFIX + btoa(s);
+}
+function dec(str) {
+  const t = (str || '').trim();
+  if (!t.startsWith(PREFIX)) throw new Error('bad prefix');
+  const s = atob(t.slice(PREFIX.length));
+  const b = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i);
+  return JSON.parse(new TextDecoder().decode(b));
+}
+function waitIce(pc) {
+  return new Promise(res => {
+    if (pc.iceGatheringState === 'complete') return res();
+    const done = () => { if (pc.iceGatheringState === 'complete') { pc.removeEventListener('icegatheringstatechange', done); res(); } };
+    pc.addEventListener('icegatheringstatechange', done);
+    setTimeout(res, 9000);
+  });
+}
+function copyEl(id) {
+  const el = $(id); if (!el) return;
+  el.focus(); el.select(); el.setSelectionRange(0, 999999);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  if (!ok && navigator.clipboard) navigator.clipboard.writeText(el.value).then(() => alert('✓ تم النسخ')).catch(() => alert('انسخ الكود يدوياً'));
+  else if (ok) alert('✓ تم النسخ');
+  play('click');
+}
+
+// ============================================================
+//  الشاشة الرئيسية
+// ============================================================
+function closeAll() {
+  if (A) A.conns.forEach(c => { try { c.pc.close(); } catch (e) {} });
+  A = null;
+  if (P && P.pc) { try { P.pc.close(); } catch (e) {} }
+  P = null;
+}
+function home() {
+  closeAll();
+  setTheme('night');
+  app().innerHTML = `
+    <header class="hero"><div class="logo">🎭</div><h1>المافيا</h1><p class="muted">لعبة الغموض، بين أجهزتكم</p></header>
+    <section class="glass clickable" onclick="adminSetup()">
+      <h2>🛡️ أنا الجهاز الإداري</h2>
+      <p class="muted">أربط اللاعبين وأدير اللعبة من هنا.</p>
+    </section>
+    <section class="glass clickable" onclick="playerJoin()">
+      <h2>🙋 أنا لاعب</h2>
+      <p class="muted">ألصق كود الربط اللي وصلك من الإداري.</p>
+    </section>
+    <p class="muted-line center">يشتغل على نفس الواي فاي أو الهوت سبوت، بدون إنترنت.</p>`;
+}
+
+// ============================================================
+//  الجهاز الإداري: الإعدادات
+// ============================================================
+function adminSetup() {
+  closeAll();
+  A = null;
+  setTheme('night');
+  renderSetup();
+}
+function renderSetup() {
+  const maxMafia = Math.max(1, Math.floor((cfg.count - 1) / 2));
+  cfg.mafia = clamp(cfg.mafia, 1, maxMafia);
+  while (cfg.names.length < cfg.count) cfg.names.push('');
+  app().innerHTML = `
+    <header class="hero" style="margin-bottom:12px"><h1 style="font-size:1.9rem">🛡️ الإداري</h1><p class="muted">إعداد الغرفة</p></header>
+    <section class="glass">
+      <div class="row-between"><span>عدد اللاعبين (الأجهزة)</span>
+        <div class="stepper"><button onclick="stepCount(-1)">−</button><b>${cfg.count}</b><button onclick="stepCount(1)">+</button></div></div>
+      <div class="row-between"><span>عدد المافيا</span>
+        <div class="stepper"><button onclick="stepMafia(-1)">−</button><b>${cfg.mafia}</b><button onclick="stepMafia(1)">+</button></div></div>
+      <p class="muted-line">الحد الأقصى للمافيا: ${maxMafia}</p>
+    </section>
+    <section class="glass">
+      <h2>الكروت الخاصة</h2>
+      <p class="muted-line" style="margin-bottom:12px">المافيا والمواطن موجودين دايماً.</p>
+      <div class="chips">
+        ${SPECIAL_KEYS.map(k => `<span class="chip ${cfg.roles[k] ? 'on' : ''}" onclick="toggleRole('${k}', this)">${SPECIAL_LABEL[k]}</span>`).join('')}
+      </div>
+    </section>
+    <section class="glass">
+      <h2>أسماء اللاعبين</h2>
+      <p class="muted-line" style="margin-bottom:6px">الاسم الفاضي يصير "لاعب" برقمه</p>
+      ${Array.from({ length: cfg.count }, (_, i) =>
+        `<input type="text" placeholder="اللاعب ${i + 1}" value="${esc(cfg.names[i] || '')}" maxlength="14" oninput="cfg.names[${i}] = this.value">`
+      ).join('')}
+    </section>
+    <button class="btn" onclick="adminCreateCodes()">🔗 أنشئ أكواد الربط</button>
+    <button class="btn alt" onclick="home()">رجوع</button>`;
+}
+function stepCount(d) { cfg.count = clamp(cfg.count + d, 4, 15); renderSetup(); }
+function stepMafia(d) { cfg.mafia = clamp(cfg.mafia + d, 1, Math.max(1, Math.floor((cfg.count - 1) / 2))); renderSetup(); }
+function toggleRole(k, el) { cfg.roles[k] = !cfg.roles[k]; el.classList.toggle('on', cfg.roles[k]); play('click'); }
+
+// ============================================================
+//  الجهاز الإداري: توليد أكواد الربط
+// ============================================================
+function newAdmin(names) {
+  return {
+    names, conns: [], roles: [], alive: [], round: 1,
+    phase: 'setup', started: false, lastDoctor: null, sniperUsed: false,
+    steps: [], stepIdx: 0, night: {}, votes: {}, voteResolving: false,
+    chat: [], deaths: []
+  };
+}
+async function adminCreateCodes() {
+  const n = cfg.count;
+  const names = [];
+  for (let i = 0; i < n; i++) {
+    const v = (cfg.names[i] || '').trim() || `لاعب ${i + 1}`;
+    if (names.includes(v)) return alert('الأسماء لازم تكون مختلفة');
+    names.push(v);
+  }
+  const chosen = SPECIAL_KEYS.filter(k => cfg.roles[k]);
+  const total = cfg.mafia + chosen.filter(k => k !== 'godfather').length;
+  if (total > n) return alert('عدد الكروت أكثر من عدد اللاعبين، قلّل الكروت أو زوّد اللاعبين');
+
+  A = newAdmin(names);
+  app().innerHTML = `<section class="glass center"><div class="logo">🔗</div><h2>جاري تجهيز أكواد الربط...</h2><p class="muted">لحظات</p></section>`;
+  try {
+    for (let i = 0; i < n; i++) {
+      const conn = { slot: i, open: false, answered: false, pc: null, dc: null, offer: '' };
+      conn.pc = new RTCPeerConnection({ iceServers: [] });
+      conn.dc = conn.pc.createDataChannel('mafia');
+      A.conns.push(conn);
+      wireConn(conn);
+      const offer = await conn.pc.createOffer();
+      await conn.pc.setLocalDescription(offer);
+      await waitIce(conn.pc);
+      conn.offer = enc({ k: 'O', n: names[i], s: conn.pc.localDescription.sdp });
+    }
+    renderPairing();
+  } catch (e) {
+    alert('ما قدرنا نجهز الربط. تأكد إن المتصفح يدعم الاتصال المباشر (WebRTC).');
+    adminSetup();
+  }
+}
+function wireConn(conn) {
+  conn.dc.onopen = () => {
+    conn.open = true; play('chime');
+    if (A && A.started) adminDash(); else renderPairing();
+  };
+  conn.dc.onclose = () => {
+    conn.open = false;
+    if (A && A.started) adminDash(); else renderPairing();
+  };
+  conn.dc.onmessage = ev => {
+    let m; try { m = JSON.parse(ev.data); } catch (e) { return; }
+    onPlayerMsg(conn.slot, m);
+  };
+}
+function renderPairing() {
+  if (!A) return;
+  // نحفظ اللي كتبه الإداري في خانات الرد عشان ما تنمسح
+  const saved = {};
+  A.conns.forEach(c => { const el = $('ans' + c.slot); if (el) saved[c.slot] = el.value; });
+  const connected = A.conns.filter(c => c.open).length;
+  const allOpen = A.conns.every(c => c.open);
+  app().innerHTML = `
+    <header class="hero" style="margin-bottom:12px"><h1 style="font-size:1.9rem">🔗 الربط</h1><p class="muted">${connected} / ${A.conns.length} متصلين</p></header>
+    <section class="glass">
+      <p class="muted-line" style="margin-bottom:6px">لكل لاعب: انسخ كود الربط وأرسله له. هو يلصقه عنده ويرجّع لك كود الرد، والصقه هنا واضغط "اربط".</p>
+    </section>
+    ${A.conns.map(c => `
+      <section class="glass">
+        <div class="row-between" style="padding:0">
+          <b>${esc(A.names[c.slot])}</b>
+          <span class="badge">${c.open ? '🟢 متصل' : c.answered ? '⏳ جاري الربط' : '⚪ بانتظار الرد'}</span>
+        </div>
+        ${c.open ? '' : `
+          <textarea class="code" readonly id="offer${c.slot}">${c.offer}</textarea>
+          <button class="btn alt" onclick="copyEl('offer${c.slot}')">📋 نسخ كود الربط</button>
+          <textarea class="code" id="ans${c.slot}" placeholder="ألصق كود الرد هنا" style="min-height:60px"></textarea>
+          <button class="btn" onclick="adminConnect(${c.slot})">اربط ✓</button>`}
+      </section>`).join('')}
+    <button class="btn" ${allOpen ? '' : 'disabled'} onclick="adminStart()">ابدأ اللعبة 🎲</button>
+    <button class="btn alt" onclick="adminSetup()">رجوع للإعدادات</button>`;
+  A.conns.forEach(c => { const el = $('ans' + c.slot); if (el && saved[c.slot]) el.value = saved[c.slot]; });
+}
+async function adminConnect(slot) {
+  const conn = A.conns[slot];
+  const el = $('ans' + slot);
+  try {
+    const d = dec(el ? el.value : '');
+    if (d.k !== 'A' || !d.s) throw new Error('not answer');
+    await conn.pc.setRemoteDescription({ type: 'answer', sdp: d.s });
+    conn.answered = true;
+    renderPairing();
+  } catch (e) {
+    alert('كود الرد غير صحيح، تأكد إنك نسخته كامل من جهاز اللاعب');
+  }
+}
+
+// ============================================================
+//  الجهاز الإداري: إرسال واستقبال
+// ============================================================
+function sendTo(slot, obj) {
+  if (!A) return;
+  const c = A.conns[slot];
+  if (c && c.open) { try { c.dc.send(JSON.stringify(obj)); } catch (e) {} }
+}
+function broadcast(obj) { if (A) A.conns.forEach((c, i) => sendTo(i, obj)); }
+function aliveIdx() { return A.alive.map((a, i) => a ? i : -1).filter(i => i >= 0); }
+function aliveNames() { return aliveIdx().map(i => A.names[i]); }
+function idxByName(n) { return A.names.indexOf(n); }
+function voterSlots() { return aliveIdx().filter(i => A.roles[i] !== 'silent'); }
+function checkWin() {
+  const al = aliveIdx();
+  const m = al.filter(i => isMafiaRole(A.roles[i])).length;
+  const c = al.length - m;
+  if (m === 0) return 'citizens';
+  if (m >= c) return 'mafia';
+  return null;
+}
+
+function adminStart() {
+  if (!A || !A.conns.every(c => c.open)) return;
+  const n = A.conns.length;
+  const chosen = SPECIAL_KEYS.filter(k => cfg.roles[k]);
+  const mafiaSlots = [];
+  for (let i = 0; i < cfg.mafia; i++) mafiaSlots.push(i === 0 && chosen.includes('godfather') ? 'godfather' : 'mafia');
+  const list = [...mafiaSlots, ...chosen.filter(k => k !== 'godfather')];
+  while (list.length < n) list.push('citizen');
+  shuffle(list);
+  A.roles = list;
+  A.alive = list.map(() => true);
+  A.started = true;
+  A.round = 1;
+  A.names.forEach((nm, i) => {
+    const mates = isMafiaRole(A.roles[i])
+      ? A.names.filter((x, j) => j !== i && isMafiaRole(A.roles[j]))
+      : [];
+    sendTo(i, { t: 'role', role: A.roles[i], mates, all: A.names });
+  });
+  setTheme('night');
+  curtain('🎲', 'وزّعنا الكروت', 'night', () => {});
+  setTimeout(beginNight, 1200);
+}
+
+function beginNight() {
+  if (!A) return;
+  A.phase = 'night';
+  A.night = { mafia: null, doctor: null, sniper: null };
+  A.steps = []; A.stepIdx = 0;
+  const al = aliveIdx();
+  const mafias = al.filter(i => isMafiaRole(A.roles[i]));
+  if (mafias.length) A.steps.push({ kind: 'mafia', slots: mafias, done: false });
+  const d = al.find(i => A.roles[i] === 'doctor');
+  if (d !== undefined) A.steps.push({ kind: 'doctor', slots: [d], done: false });
+  const t = al.find(i => A.roles[i] === 'detective');
+  if (t !== undefined) A.steps.push({ kind: 'detective', slots: [t], done: false });
+  const s = al.find(i => A.roles[i] === 'sniper');
+  if (s !== undefined && !A.sniperUsed) A.steps.push({ kind: 'sniper', slots: [s], done: false });
+  setTheme('night');
+  play('night');
+  broadcast({ t: 'phase', phase: 'night', round: A.round, alive: aliveNames(), deaths: [] });
+  runStep();
+}
+
+function runStep() {
+  if (!A) return;
+  if (A.stepIdx >= A.steps.length) return resolveNight();
+  const st = A.steps[A.stepIdx];
+  const al = aliveIdx();
+  let options = [], note = '', allowSkip = false;
+  if (st.kind === 'mafia') {
+    options = al.filter(i => !isMafiaRole(A.roles[i])).map(i => A.names[i]);
+    note = 'اتفقوا بالهمس، أول واحد يختار يحسم الضحية.';
+  }
+  if (st.kind === 'doctor') {
+    options = al.filter(i => i !== A.lastDoctor).map(i => A.names[i]);
+    note = 'ما تقدر تحمي نفس الشخص ليلتين متتاليتين.';
+  }
+  if (st.kind === 'detective') {
+    options = al.filter(i => i !== st.slots[0]).map(i => A.names[i]);
+    note = 'اختر لاعب تتحقق منه.';
+  }
+  if (st.kind === 'sniper') {
+    options = al.filter(i => i !== st.slots[0]).map(i => A.names[i]);
+    note = 'طلقة وحدة طول اللعبة. إذا أصبت مواطن، تموت أنت.';
+    allowSkip = true;
+  }
+  st.slots.forEach(s => sendTo(s, { t: 'prompt', kind: st.kind, options, note, allowSkip }));
+  adminDash();
+}
+
+function handlePick(slot, kind, name) {
+  const target = name ? idxByName(name) : -1;
+  if (name && target === -1) return;
+
+  if (A.phase === 'vote') {
+    if (kind !== 'vote' || !A.alive[slot]) return;
+    A.votes[slot] = name ? target : null;
+    play('tick');
+    adminDash();
+    checkAllVoted();
+    return;
+  }
+  if (A.phase !== 'night') return;
+  const st = A.steps[A.stepIdx];
+  if (!st || st.done || st.kind !== kind || !st.slots.includes(slot)) return;
+
+  st.done = true;
+  if (kind === 'mafia') A.night.mafia = name ? target : null;
+  if (kind === 'doctor') { A.night.doctor = name ? target : null; A.lastDoctor = name ? target : null; }
+  if (kind === 'sniper' && name) { A.night.sniper = { target, shooter: slot }; A.sniperUsed = true; }
+  if (kind === 'detective' && name) {
+    sendTo(slot, { t: 'result', name, isMafia: A.roles[target] === 'mafia' });
+  }
+  st.slots.forEach(s => sendTo(s, { t: 'clear' }));
+  A.stepIdx++;
+  runStep();
+}
+
+function skipStep() {
+  if (!A || A.phase !== 'night') return;
+  const st = A.steps[A.stepIdx];
+  if (!st) return;
+  st.done = true;
+  st.slots.forEach(s => sendTo(s, { t: 'clear' }));
+  A.stepIdx++;
+  runStep();
+}
+
+function resolveNight() {
+  const mT = A.night.mafia, dT = A.night.doctor, sn = A.night.sniper;
+  const dead = new Set();
+  if (mT !== null && mT !== undefined && mT !== dT) dead.add(mT);
+  if (sn && sn.target !== dT) {
+    dead.add(sn.target);
+    // القناص يموت إذا أصاب مواطن
+    if (!isMafiaRole(A.roles[sn.target]) && A.alive[sn.shooter]) dead.add(sn.shooter);
+  }
+  const deaths = [...dead];
+  deaths.forEach(i => { A.alive[i] = false; });
+  A.deaths = deaths;
+  A.phase = 'day';
+  const w = checkWin();
+  broadcast({ t: 'phase', phase: 'day', round: A.round, alive: aliveNames(), deaths: deaths.map(i => A.names[i]) });
+  if (deaths.length) { play('death'); shake(); } else play('day');
+  if (w) return endGame(w);
+  curtain('☀️', 'طلع النهار', 'day', () => { setTheme('day'); adminDash(); });
+  adminDash();
+}
+
+function startVote() {
+  if (!A || A.phase !== 'day') return;
+  A.phase = 'vote';
+  A.votes = {};
+  A.voteResolving = false;
+  const al = aliveIdx();
+  broadcast({ t: 'phase', phase: 'vote', round: A.round, alive: aliveNames(), deaths: [] });
+  al.forEach(i => {
+    if (A.roles[i] === 'silent') { sendTo(i, { t: 'info', text: 'أنت صامت، ما تقدر تصوّت بالنهار.' }); return; }
+    const opts = al.filter(j => j !== i).map(j => A.names[j]);
+    sendTo(i, { t: 'prompt', kind: 'vote', options: opts, note: 'صوّت لمن تبغى يطلع. تقدر تغيّر صوتك قبل ما يُقفل التصويت.', allowSkip: true });
+  });
+  if (voterSlots().length === 0) return resolveVote();
+  adminDash();
+}
+
+function checkAllVoted() {
+  if (!A || A.voteResolving) return;
+  if (voterSlots().every(i => i in A.votes)) {
+    A.voteResolving = true;
+    setTimeout(resolveVote, 700);
+  }
+}
+
+function resolveVote() {
+  if (!A || A.phase !== 'vote') return;
+  A.phase = 'voted';
+  const tally = {};
+  Object.values(A.votes).forEach(t => { if (t !== null && t !== undefined) tally[t] = (tally[t] || 0) + 1; });
+  const entries = Object.entries(tally).map(([k, v]) => [Number(k), v]).sort((a, b) => b[1] - a[1]);
+  let text, out = null;
+  if (!entries.length) text = 'ما أحد انطرد، ما فيه أصوات.';
+  else if (entries.length > 1 && entries[0][1] === entries[1][1]) text = 'تعادل بالأصوات، ما أحد انطرد.';
+  else {
+    out = entries[0][0];
+    A.alive[out] = false;
+    text = `طُرد ${A.names[out]}، وكان كرته ${ROLES[A.roles[out]].name}.`;
+  }
+  aliveIdx().forEach(i => sendTo(i, { t: 'clear' }));
+  broadcast({ t: 'info', text });
+  broadcast({ t: 'phase', phase: 'voted', round: A.round, alive: aliveNames(), deaths: [] });
+  if (out !== null) { play('death'); shake(); } else play('alert');
+  const w = checkWin();
+  if (w) return endGame(w);
+  adminDash();
+}
+
+function nextNight() {
+  if (!A) return;
+  A.round++;
+  setTheme('night');
+  curtain('🌙', `ليلة ${A.round}`, 'night', () => {});
+  setTimeout(beginNight, 900);
+}
+
+function endGame(w) {
+  A.phase = 'end';
+  broadcast({ t: 'end', winner: w, roles: A.names.map((n, i) => [n, A.roles[i]]) });
+  setTheme('night');
+  play(w === 'citizens' ? 'win' : 'lose');
+  if (w === 'citizens') confetti();
+  const citizens = w === 'citizens';
+  app().innerHTML = `
+    <header class="hero"><h1>🏁 انتهت اللعبة</h1></header>
+    <section class="glass">
+      <div class="win-text" style="color:${citizens ? '#06d6a0' : '#ff4d6d'}">${citizens ? '🎉 المواطنين فازوا!' : '🔪 المافيا فازت!'}</div>
+      <div class="line"></div>
+      ${A.names.map((n, i) => `
+        <div class="row-between">
+          <span class="${A.alive[i] ? '' : 'dead'}" style="font-weight:600">${esc(n)}</span>
+          <span class="pill" style="margin:0;border-color:${ROLES[A.roles[i]].color}">${ROLES[A.roles[i]].icon} ${ROLES[A.roles[i]].name}</span>
+        </div>`).join('')}
+    </section>
+    <button class="btn" onclick="home()">لعبة جديدة 🎲</button>`;
+}
+
+function confirmEnd() {
+  if (!confirm('تبغى تنهي اللعبة للكل؟')) return;
+  broadcast({ t: 'info', text: 'الإداري أنهى اللعبة.' });
+  home();
+}
+
+function adminDash() {
+  if (!A || A.phase === 'end' || A.phase === 'setup') return;
+  const phaseName = { night: '🌙 الليل', day: '☀️ النهار', vote: '🗳️ التصويت', voted: '⚖️ بعد التصويت' }[A.phase] || '';
+  let panel = '';
+  if (A.phase === 'night') {
+    const st = A.steps[A.stepIdx];
+    const label = { mafia: '🔪 المافيا تختار ضحية', doctor: '💉 الطبيب يحمي', detective: '🔍 المحقق يتحقق', sniper: '🎯 القناص يطلق' };
+    panel = st
+      ? `<h2>${label[st.kind]}</h2>
+         <p class="muted">بانتظار اللاعب${st.slots.length > 1 ? 'ين' : ''} على أجهزتهم...</p>
+         <button class="btn alt" onclick="skipStep()">تخطي الخطوة ⏭</button>`
+      : `<p class="muted">جاري حل الليل...</p>`;
+  } else if (A.phase === 'day') {
+    panel = `
+      <h2>💬 الدردشة</h2>
+      <div class="chat" id="adminChat">${adminFeedHTML()}</div>
+      <button class="btn" onclick="startVote()">🗳️ ابدأ التصويت</button>`;
+  } else if (A.phase === 'vote') {
+    const v = voterSlots();
+    const done = v.filter(i => i in A.votes).length;
+    panel = `
+      <h2>🗳️ التصويت جارٍ</h2>
+      <p class="muted">صوّت ${done} من ${v.length}</p>
+      <button class="btn" onclick="resolveVote()">أغلق التصويت الآن</button>`;
+  } else if (A.phase === 'voted') {
+    panel = `<h2>⚖️ انتهى التصويت</h2><button class="btn" onclick="nextNight()">الليلة الجاية 🌙</button>`;
+  }
+
+  const list = A.conns.map(c => {
+    const i = c.slot, r = ROLES[A.roles[i]];
+    return `<div class="pcard">
+      <div><span class="dot ${c.open ? 'on' : 'off'}"></span><b class="${A.alive[i] ? '' : 'dead'}">${esc(A.names[i])}</b></div>
+      ${A.started ? `<span class="badge">${r.icon} ${r.name}</span>` : ''}
+    </div>`;
+  }).join('');
+
+  app().innerHTML = `
+    <header class="hero" style="margin-bottom:10px"><h1 style="font-size:1.8rem">${phaseName}</h1>
+      <p class="muted">ليلة ${A.round} · الأحياء ${aliveIdx().length} من ${A.names.length}</p></header>
+    <section class="glass">${panel}</section>
+    <section class="glass"><h2 style="font-size:1rem">الأجهزة</h2>${list}</section>
+    <button class="btn ghost" onclick="confirmEnd()">إنهاء اللعبة للكل</button>`;
+  const cb = $('adminChat'); if (cb) cb.scrollTop = cb.scrollHeight;
+}
+function adminFeedHTML() {
+  if (!A.chat.length) return '<p class="muted center">النقاش يبدأ هنا...</p>';
+  return A.chat.map(m => `<div class="bubble"><b style="color:${nameColor(m.from)}">${esc(m.from)}</b>${esc(m.text)}</div>`).join('');
+}
+
+function onPlayerMsg(slot, m) {
+  if (!A) return;
+  if (m.t === 'chat') {
+    if (A.phase !== 'day' && A.phase !== 'vote') return sendTo(slot, { t: 'info', text: 'الدردشة تفتح بالنهار فقط.' });
+    if (!A.alive[slot]) return sendTo(slot, { t: 'info', text: 'الأموات ما يقدرون يتكلمون.' });
+    const text = String(m.text || '').trim().slice(0, 200);
+    if (!text) return;
+    const msg = { from: A.names[slot], text };
+    A.chat.push(msg);
+    broadcast({ t: 'chat', from: msg.from, text: msg.text });
+    play('chat');
+    adminDash();
+    return;
+  }
+  if (m.t === 'pick') handlePick(slot, m.kind, m.name || null);
+}
+
+// ============================================================
+//  جهاز اللاعب: الانضمام
+// ============================================================
+function playerJoin() {
+  closeAll();
+  setTheme('night');
+  P = { pc: null, dc: null, name: '', role: null, mates: [], all: [], alive: [], phase: '', round: 1, prompt: null, selected: null, feed: [], gameUI: false };
+  app().innerHTML = `
+    <header class="hero"><div class="logo">🙋</div><h1 style="font-size:1.9rem">انضم للغرفة</h1><p class="muted">ألصق كود الربط اللي أرسله لك الإداري</p></header>
+    <section class="glass">
+      <textarea class="code" id="offerIn" placeholder="ألصق كود الربط هنا"></textarea>
+      <button class="btn" onclick="playerMakeAnswer()">أنشئ كود الرد ➜</button>
+    </section>
+    <button class="btn alt" onclick="home()">رجوع</button>`;
+}
+async function playerMakeAnswer() {
+  let o;
+  try { o = dec($('offerIn').value); if (o.k !== 'O' || !o.s) throw new Error('x'); }
+  catch (e) { return alert('الكود غلط، تأكد إنك لصقته كامل'); }
+  if (!P) return;
+  P.name = o.n;
+  P.pc = new RTCPeerConnection({ iceServers: [] });
+  P.pc.ondatachannel = e => {
+    P.dc = e.channel;
+    const ready = () => { play('chime'); waitingScreen(); };
+    P.dc.onopen = ready;
+    if (P.dc.readyState === 'open') ready();
+    P.dc.onclose = () => { alert('انقطع الاتصال بالإداري'); home(); };
+    P.dc.onmessage = ev => { let m; try { m = JSON.parse(ev.data); } catch (er) { return; } onHostMsg(m); };
+  };
+  try {
+    await P.pc.setRemoteDescription({ type: 'offer', sdp: o.s });
+    const ans = await P.pc.createAnswer();
+    await P.pc.setLocalDescription(ans);
+    await waitIce(P.pc);
+    answerScreen(enc({ k: 'A', s: P.pc.localDescription.sdp }));
+  } catch (e) {
+    alert('تعذّر إنشاء كود الرد، جرّب مرة ثانية');
+    playerJoin();
+  }
+}
+function answerScreen(code) {
+  app().innerHTML = `
+    <header class="hero"><div class="logo">📨</div><h1 style="font-size:1.9rem">كود الرد</h1></header>
+    <section class="glass">
+      <p class="muted-line" style="margin-bottom:10px">انسخ هذا الكود وأرسله للإداري. بعد ما يلصقه ويضغط "اربط"، يتصل جهازك تلقائياً.</p>
+      <textarea class="code" id="ansOut" readonly>${code}</textarea>
+      <button class="btn" onclick="copyEl('ansOut')">📋 نسخ الكود</button>
+    </section>
+    <p class="muted center">أنت: <b>${esc(P.name)}</b></p>`;
+}
+function waitingScreen() {
+  app().innerHTML = `
+    <header class="hero"><div class="logo">🟢</div><h1 style="font-size:1.9rem">متصل</h1><p class="muted">أهلاً ${esc(P.name)}</p></header>
+    <section class="glass center"><p>بانتظار الإداري يبدأ اللعبة...</p><span class="tag">لا تقفل التطبيق</span></section>`;
+}
+
+// ============================================================
+//  جهاز اللاعب: الرسائل من الإداري
+// ============================================================
+function onHostMsg(m) {
+  if (!P) return;
+  switch (m.t) {
+    case 'role':
+      P.role = m.role; P.mates = m.mates || []; P.all = m.all || []; P.alive = P.all.slice();
+      roleReveal();
+      break;
+    case 'phase': {
+      const prev = P.phase;
+      P.phase = m.phase; P.round = m.round; P.alive = m.alive || [];
+      if (m.phase === 'night' && prev !== 'night' && P.gameUI) {
+        setTheme('night'); curtain('🌙', `ليلة ${m.round}`, 'night', () => {});
+      }
+      if (m.phase === 'day' && P.gameUI) {
+        curtain('☀️', 'طلع النهار', 'day', () => setTheme('day'));
+      }
+      if (m.phase === 'day' && (m.deaths || []).length) {
+        (m.deaths).forEach(n => addSys(`💀 ${n} مات`));
+        if (P.gameUI) shake();
+        play('death');
+      }
+      if (m.phase === 'vote' && P.gameUI) setTheme('day');
+      if (P.gameUI) updateGame();
+      break;
+    }
+    case 'prompt':
+      P.prompt = m; P.selected = null;
+      renderPrompt();
+      play('alert');
+      break;
+    case 'clear':
+      P.prompt = null; P.selected = null;
+      renderPrompt();
+      break;
+    case 'result':
+      showResult(m);
+      break;
+    case 'chat':
+      P.feed.push({ from: m.from, text: m.text });
+      renderFeed();
+      play('chat');
+      break;
+    case 'info':
+      addSys(m.text);
+      break;
+    case 'end':
+      endScreen(m);
+      break;
+  }
+}
+
+function roleReveal() {
+  if (!P) return;
+  const r = ROLES[P.role];
+  const extra = P.mates.length
+    ? `<div class="hidden-note">شركاءك في المافيا: ${P.mates.map(esc).join('، ')}</div>`
+    : (isMafiaRole(P.role) ? `<div class="hidden-note">أنت المافيا الوحيد</div>` : '');
+  app().innerHTML = `
+    <header class="hero"><div class="logo">🎴</div><h1 style="font-size:1.9rem">كرتك</h1><p class="muted">لا تخلي أحد يشوفه</p></header>
+    <section class="glass center">
+      <div class="flip-wrap"><div class="flip" id="flip">
+        <div class="face front"><div class="qmark">?</div><p>اضغط عشان تكشف</p></div>
+        <div class="face back">
+          <div class="role-icon">${r.icon}</div>
+          <div class="role-name" style="color:${r.color}">${r.name}</div>
+          <p class="muted" style="font-size:.95rem">${r.desc}</p>${extra}
+        </div>
+      </div></div>
+      <button class="btn" id="revealBtn" onclick="flipRole()">اكشف كرتك 👁️</button>
+    </section>`;
+}
+function flipRole() {
+  const f = $('flip'); if (!f) return;
+  f.classList.add('open'); play('flip'); vibe(15);
+  const b = $('revealBtn');
+  b.textContent = 'أخفِ الكرت وادخل اللعبة ➜';
+  b.onclick = () => { f.classList.remove('open'); setTimeout(enterGame, 750); };
+}
+function enterGame() {
+  if (!P) return;
+  P.gameUI = true;
+  setTheme(P.phase === 'day' || P.phase === 'vote' || P.phase === 'voted' ? 'day' : 'night');
+  const r = ROLES[P.role];
+  app().innerHTML = `
+    <header class="hero" style="margin-bottom:8px">
+      <div class="logo" style="font-size:2.4rem">${r.icon}</div>
+      <h1 style="font-size:1.6rem">${esc(P.name)}</h1>
+      <p class="muted" style="color:${r.color};font-weight:700">${r.name}</p>
+    </header>
+    <div class="row-between" style="margin-bottom:10px">
+      <span class="badge" id="pPhase"></span>
+      <button class="btn alt small" onclick="showRoleModal()">🃏 كرتي</button>
+    </div>
+    <section class="glass"><h2 style="font-size:1rem">اللاعبين</h2><div id="pAlive"></div></section>
+    <div id="pPrompt"></div>
+    <section class="glass">
+      <h2>💬 الدردشة</h2>
+      <div class="chat" id="pChat"></div>
+      <div class="chat-form">
+        <input type="text" id="pInput" placeholder="اكتب..." maxlength="200" onkeydown="if(event.key==='Enter')playerSend()">
+        <button class="btn" onclick="playerSend()">➤</button>
+      </div>
+    </section>`;
+  updateGame();
+  renderPrompt();
+  renderFeed();
+}
+function iAmAlive() { return P && P.alive.includes(P.name); }
+function updateGame() {
+  if (!P || !P.gameUI) return;
+  const labels = { night: `🌙 ليل · ليلة ${P.round}`, day: `☀️ نهار · يوم ${P.round}`, vote: '🗳️ تصويت', voted: '⚖️ بعد التصويت' };
+  const pb = $('pPhase'); if (pb) pb.textContent = labels[P.phase] || '';
+  const al = $('pAlive');
+  if (al) al.innerHTML = P.all.map(n => `<span class="pill ${P.alive.includes(n) ? '' : 'dead'}">${esc(n)}</span>`).join('');
+  const inp = $('pInput');
+  if (inp) {
+    const alive = iAmAlive();
+    const open = alive && (P.phase === 'day' || P.phase === 'vote');
+    inp.disabled = !open;
+    inp.placeholder = !alive ? 'أنت ميت، تشوف بس' : (open ? 'اكتب...' : 'الدردشة تفتح بالنهار');
+  }
+}
+function renderPrompt() {
+  const box = $('pPrompt'); if (!box) return;
+  const pr = P.prompt;
+  if (!pr) { box.innerHTML = ''; return; }
+  const title = { mafia: '🔪 اختار ضحية المافيا', doctor: '💉 من تحمي الليلة؟', detective: '🔍 من تتحقق منه؟', sniper: '🎯 تبغى تطلق؟', vote: '🗳️ صوّت لمن يطلع' }[pr.kind] || '';
+  box.innerHTML = `
+    <section class="glass">
+      <h2>${title}</h2>
+      <p class="muted-line" style="margin-bottom:10px">${esc(pr.note || '')}</p>
+      ${pr.options.map((n, i) => `<button class="btn ${P.selected === n ? '' : 'vote-btn'}" onclick="playerPick(${i})">${P.selected === n ? '✓ ' : ''}${esc(n)}</button>`).join('')}
+      ${pr.allowSkip ? `<button class="btn ghost" onclick="playerPick(-1)">${pr.kind === 'vote' ? 'امتنع عن التصويت' : 'ما أبغى أطلق'}</button>` : ''}
+    </section>`;
+}
+function playerPick(i) {
+  if (!P || !P.prompt) return;
+  const pr = P.prompt;
+  const name = i < 0 ? null : pr.options[i];
+  if (i >= 0 && name === undefined) return;
+  P.selected = name;
+  psend({ t: 'pick', kind: pr.kind, name });
+  play('tick');
+  renderPrompt();
+}
+function psend(obj) {
+  if (P && P.dc && P.dc.readyState === 'open') { try { P.dc.send(JSON.stringify(obj)); } catch (e) {} }
+}
+function playerSend() {
+  const inp = $('pInput'); if (!inp || inp.disabled) return;
+  const t = inp.value.trim(); if (!t) return;
+  psend({ t: 'chat', text: t.slice(0, 200) });
+  inp.value = '';
+  play('click');
+}
+function renderFeed() {
+  const box = $('pChat'); if (!box || !P) return;
+  box.innerHTML = P.feed.length
+    ? P.feed.map(f => f.sys
+        ? `<div class="sys">${esc(f.text)}</div>`
+        : `<div class="bubble"><b style="color:${nameColor(f.from)}">${esc(f.from)}</b>${esc(f.text)}</div>`).join('')
+    : '<p class="muted center">الرسائل تظهر هنا...</p>';
+  box.scrollTop = box.scrollHeight;
+}
+function addSys(text) { if (!P) return; P.feed.push({ sys: true, text }); renderFeed(); }
+
+function showResult(m) {
+  play('result');
+  const d = document.createElement('div');
+  d.className = 'modal';
+  d.innerHTML = `
+    <section class="glass center">
+      <h2>🔍 نتيجة التحقيق</h2>
+      <p class="muted">محقق فقط، لا تكشفها</p>
+      <div class="pname">${esc(m.name)}</div>
+      <div class="detect-result" style="color:${m.isMafia ? '#ff4d6d' : '#06d6a0'}">${m.isMafia ? 'مافيا 🔪' : 'مواطن ✅'}</div>
+      <button class="btn" onclick="this.closest('.modal').remove()">تم، أخفِ النتيجة</button>
+    </section>`;
+  document.body.appendChild(d);
+}
+function showRoleModal() {
+  if (!P || !P.role) return;
+  const r = ROLES[P.role];
+  const d = document.createElement('div');
+  d.className = 'modal';
+  d.innerHTML = `
+    <section class="glass center">
+      <div class="role-icon">${r.icon}</div>
+      <div class="role-name" style="color:${r.color}">${r.name}</div>
+      <p class="muted">${r.desc}</p>
+      ${P.mates.length ? `<div class="hidden-note">شركاءك: ${P.mates.map(esc).join('، ')}</div>` : ''}
+      <button class="btn" onclick="this.closest('.modal').remove()">إغلاق</button>
+    </section>`;
+  document.body.appendChild(d);
+}
+function endScreen(m) {
+  if (!P) return;
+  P.gameUI = false;
+  setTheme('night');
+  play(m.winner === 'citizens' ? 'win' : 'lose');
+  if (m.winner === 'citizens') confetti();
+  const citizens = m.winner === 'citizens';
+  app().innerHTML = `
+    <header class="hero"><h1>🏁 انتهت اللعبة</h1></header>
+    <section class="glass">
+      <div class="win-text" style="color:${citizens ? '#06d6a0' : '#ff4d6d'}">${citizens ? '🎉 المواطنين فازوا!' : '🔪 المافيا فازت!'}</div>
+      <div class="line"></div>
+      ${m.roles.map(([n, r]) => `
+        <div class="row-between">
+          <span style="font-weight:600">${esc(n)}</span>
+          <span class="pill" style="margin:0;border-color:${ROLES[r].color}">${ROLES[r].icon} ${ROLES[r].name}</span>
+        </div>`).join('')}
+    </section>
+    <button class="btn alt" onclick="home()">رجوع للرئيسية</button>`;
+}
+
+// ============================================================
+home();
+</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}</script>
+</body>
+</html>
